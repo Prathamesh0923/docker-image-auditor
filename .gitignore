@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Node (not used, ignored for safety)
+node_modules/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*credentials*
+secrets*.json
+.npmrc
+.pypirc
+.netrc
+.docker/config.json
+
+# Image archives produced while auditing
+*.tar
+*.tar.gz
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

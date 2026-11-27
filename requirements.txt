@@ -1,0 +1,2 @@
+# Docker Image Auditor has no third-party runtime dependencies.
+# It uses only the Python standard library (Python 3.9+).

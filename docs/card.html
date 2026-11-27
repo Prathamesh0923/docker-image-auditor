@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docker Image Auditor</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0f17; overflow: hidden; }
+  * { box-sizing: border-box; }
+  .card {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    padding: 44px 72px 0 72px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #e6edf3;
+    background:
+      radial-gradient(ellipse 700px 420px at 100% 0%, rgba(56,139,253,0.16), transparent 70%),
+      radial-gradient(ellipse 500px 360px at 0% 100%, rgba(248,81,73,0.08), transparent 70%),
+      #0b0f17;
+  }
+  .top { display: flex; align-items: center; gap: 18px; }
+  .logo {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: #111827; border: 1px solid #263042;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kicker { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #7d8ba1; font-weight: 600; }
+  h1 { margin: 18px 0 10px 0; font-size: 56px; line-height: 1.05; font-weight: 750; letter-spacing: -1.5px; }
+  .desc { margin: 0; font-size: 21px; line-height: 1.4; color: #a9b4c4; max-width: 1056px; }
+  .pills { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .pill {
+    font-size: 14px; padding: 6px 13px; border-radius: 999px;
+    background: #141b27; border: 1px solid #2a3547; color: #b8c4d6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .hl {
+    background: rgba(20,27,39,0.85); border: 1px solid #222c3c; border-radius: 12px;
+    padding: 14px 20px; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 3px; margin-top: 8px; flex: none; }
+  .hl b { display: block; font-size: 18px; font-weight: 650; color: #e6edf3; margin-bottom: 4px; }
+  .hl span { font-size: 15px; color: #8e9bb0; line-height: 1.4; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #c9d4e3; font-size: 14px; }
+  .footer {
+    position: absolute; left: 72px; right: 72px; bottom: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; color: #6b788d; border-top: 1px solid #1d2635; padding-top: 14px;
+  }
+  .footer .gh { color: #a9b4c4; font-weight: 600; }
+  .sev { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  .sev i { font-style: normal; margin-left: 10px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="18" width="8" height="8" rx="1.5" fill="#388bfd"/>
+        <rect x="12" y="18" width="8" height="8" rx="1.5" fill="#388bfd" opacity="0.75"/>
+        <rect x="12" y="9" width="8" height="8" rx="1.5" fill="#388bfd" opacity="0.55"/>
+        <rect x="21" y="18" width="8" height="8" rx="1.5" fill="#f85149"/>
+      </svg>
+    </div>
+    <div class="kicker">Python CLI &middot; Container security</div>
+  </div>
+
+  <h1>Docker Image Auditor</h1>
+  <p class="desc">Walks every layer of a Docker image and reports size hotspots, wasted space, root usage and leaked build-time secrets.</p>
+
+  <div class="pills">
+    <span class="pill">Python 3.9+</span>
+    <span class="pill">stdlib only &middot; 0 deps</span>
+    <span class="pill">tarfile</span>
+    <span class="pill">docker save / OCI</span>
+    <span class="pill">unittest</span>
+  </div>
+
+  <div class="grid">
+    <div class="hl"><div class="dot" style="background:#388bfd"></div>
+      <div><b>Whiteout-aware layer replay</b><span>Applies <code>.wh.</code> and <code>.wh..wh..opq</code> markers to find bytes kept in one layer but deleted in a later one</span></div></div>
+    <div class="hl"><div class="dot" style="background:#f85149"></div>
+      <div><b>Secrets that survive <code>rm</code></b><span>Flags <code>id_rsa</code>, <code>.env</code>, <code>.npmrc</code> and more, even when a later layer deleted them</span></div></div>
+    <div class="hl"><div class="dot" style="background:#d29922"></div>
+      <div><b>Build ARGs from history</b><span>Parses <code>|1 NPM_TOKEN=...</code> plus 10 token formats (AWS, GitHub, Stripe...), all masked</span></div></div>
+    <div class="hl"><div class="dot" style="background:#3fb950"></div>
+      <div><b>CI gate, 18 tests</b><span><code>--fail-on high</code> exit codes, <code>--json</code> output, tests on synthetic classic + OCI tarballs</span></div></div>
+  </div>
+
+  <div class="footer">
+    <span class="gh">github.com/Prathamesh0923</span>
+    <span class="sev"><i style="color:#f85149">CRITICAL</i><i style="color:#db6d28">HIGH</i><i style="color:#d29922">MEDIUM</i><i style="color:#7d8ba1">LOW</i></span>
+  </div>
+</div>
+</body>
+</html>

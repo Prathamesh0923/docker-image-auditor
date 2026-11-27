@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docker-image-auditor"
+version = "0.1.0"
+description = "Inspect Docker image layers for size hotspots, root usage and leaked build-time secrets"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+docker-image-auditor = "docker_image_auditor.cli:main"
+
+[tool.setuptools]
+packages = ["docker_image_auditor"]

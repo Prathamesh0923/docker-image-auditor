@@ -1,0 +1,2 @@
+# Optional: the tests are plain unittest and also run without pytest.
+pytest==8.3.3
